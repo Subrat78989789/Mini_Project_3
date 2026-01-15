@@ -2,7 +2,10 @@ package student_project;
 
 
 
+
 import java.util.Scanner;
+
+
 
 
 public class Student_App {
@@ -11,6 +14,20 @@ public class Student_App {
 		
 		try {
 			Scanner sc=new Scanner(System.in);
+			System.out.println("Enter Your username:");
+			String id=sc.nextLine();
+			System.out.println("Enter Your Password:");
+			String password=sc.nextLine();
+			Student_Login login=new Student_Login();
+		boolean result=login.Login(id, password);
+		if(!result)
+		{
+			throw new StudentException("Login Credential are Invalid");
+		}
+			
+			
+			
+	
 			Student_Service service=new Student_Service();
 			int key=0;
 			do {
